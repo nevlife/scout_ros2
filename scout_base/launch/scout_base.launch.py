@@ -7,6 +7,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess
 from launch.substitutions import LaunchConfiguration, Command
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -47,7 +48,38 @@ def generate_launch_description():
                 'is_omni_wheel': launch.substitutions.LaunchConfiguration('is_omni_wheel'),
                 'simulated_robot': launch.substitutions.LaunchConfiguration('simulated_robot'),
                 'control_rate': launch.substitutions.LaunchConfiguration('control_rate'),
-        }])
+        }],
+        remappings=[('/cmd_vel', '/final_cmd')])
+
+    remote_status_arg = DeclareLaunchArgument('remote_status', default_value='false',
+                                              description='Whether hunter_mux may select teleop')
+
+    hunter_mux_node = Node(
+        package='hunter_mux',
+        executable='hunter_mux_node',
+        name='hunter_mux',
+        output='screen',
+        emulate_tty=True,
+        parameters=[
+            os.path.join(get_package_share_directory('hunter_mux'), 'config',
+                         'hunter_mux.param.yaml'),
+            {
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'remote_status': ParameterValue(LaunchConfiguration('remote_status'),
+                                                value_type=bool),
+            }],
+        remappings=[
+            ('~/input/cmd_vel', '/cmd_vel'),
+            ('~/input/teleop_cmd', '/remote/teleop_cmd'),
+            ('~/input/estop_status', '/remote/estop_status'),
+            ('~/input/estop', '/remote/estop'),
+            ('~/input/estop_server', '/remote/estop_server'),
+            ('~/input/estop_reset', '/remote/estop_reset'),
+            ('~/input/cmd_mode', '/remote/cmd_mode'),
+            ('~/output/final_cmd', '/final_cmd'),
+            ('~/output/mux_status', '/vehicle/mux_status'),
+            ('~/output/estop_status', '/vehicle/estop_status'),
+        ])
 
     return LaunchDescription([
         use_sim_time_arg,
@@ -59,5 +91,7 @@ def generate_launch_description():
         is_omni_wheel_arg,
         simulated_robot_arg,
         sim_control_rate_arg,
-        scout_base_node
+        remote_status_arg,
+        scout_base_node,
+        hunter_mux_node
     ])
