@@ -36,7 +36,7 @@ This repository contains minimal packages to control the scout robot using ROS.
 * Enable CAN module
 
     ```
-    sudo ip link set can0 up type can bitrate 500000
+    sudo ip link set can_scout up type can bitrate 500000
     ```
 
 * Start the base node for the Scout robot

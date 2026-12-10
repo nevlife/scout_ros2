@@ -13,8 +13,8 @@ def generate_launch_description():
     use_sim_time_arg = DeclareLaunchArgument('use_sim_time', default_value='false',
                                              description='Use simulation clock if true')
 
-    port_name_arg = DeclareLaunchArgument('port_name', default_value='can0',
-                                         description='CAN bus name, e.g. can0')
+    port_name_arg = DeclareLaunchArgument('port_name', default_value='can_scout',
+                                         description='CAN bus name, e.g. can_scout')
     odom_frame_arg = DeclareLaunchArgument('odom_frame', default_value='odom',
                                            description='Odometry frame id')
     base_link_frame_arg = DeclareLaunchArgument('base_frame', default_value='base_link',
@@ -22,7 +22,7 @@ def generate_launch_description():
     odom_topic_arg = DeclareLaunchArgument('odom_topic_name', default_value='odom',
                                            description='Odometry topic name')
 
-    is_scout_mini_arg = DeclareLaunchArgument('is_scout_mini', default_value='false',
+    is_scout_mini_arg = DeclareLaunchArgument('is_scout_mini', default_value='true',
                                           description='Scout mini model')
     is_omni_wheel_arg = DeclareLaunchArgument('is_omni_wheel', default_value='false',
                                           description='Scout mini omni-wheel model')
